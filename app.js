@@ -3,7 +3,7 @@ const app =  express()
 const port = 8081;
 
 //Servir contenido estatico
-app.use( express.static('public'));
+app.use( express.static('public/templated-roadtrip'));
 
 
 
@@ -13,8 +13,11 @@ app.use( express.static('public'));
 app.get('/', function (req, res){
     res.send('Inicio')
 });
-app.get('/Hello-World', function (req, res){
-    res.send('Hello World')
+app.get('/generic', function (req, res){
+    res.sendFile(__dirname + '/public/templated-roadtrip/generic.html')
+});
+app.get('/elements', function (req, res){
+    res.sendFile(__dirname + '/public/templated-roadtrip/elements.html')
 });
 app.get('*', function (req, res){
     res.sendFile(__dirname + '/public/404.html')

@@ -21,10 +21,15 @@ app.get('/',(req, res) => {
 });
 
 app.get('/generic', function (req, res){
-    res.sendFile(__dirname + '/public/back/template/generic.html')
+    res.render('generic',{
+        nombre: 'Fernando Herrera',
+        titulo:'Cursos de node'}
+    );
 });
 app.get('/elements', function (req, res){
-    res.sendFile(__dirname + '/public/back/template/elements.html')
+    res.render('elements',{
+        nombre: 'Fernando Herrera',
+        titulo: 'Cursos de node'});
 });
 app.get('*', function (req, res){
     res.sendFile(__dirname + '/public/back/404.html')
